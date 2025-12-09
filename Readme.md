@@ -27,10 +27,11 @@ Built as part of Streamoid’s Backend Internship Take-Home Assignment.
 ---
 
 ## 📑 CSV Format
-
+```
 sku,name,brand,color,size,mrp,price,quantity
 TSHIRT-RED-001,Classic Cotton T-Shirt,StreamThreads,Red,M,799,499,20
 TSHIRT-BLK-002,Classic Cotton T-Shirt,StreamThreads,Black,L,799,549,12
+```
 
 
 ---
@@ -68,7 +69,7 @@ TSHIRT-BLK-002,Classic Cotton T-Shirt,StreamThreads,Black,L,799,549,12
 ---
 
 ## 🧬 ER Diagram
-
+```
 +--------------------+
 | PRODUCT |
 +--------------------+
@@ -83,7 +84,7 @@ TSHIRT-BLK-002,Classic Cotton T-Shirt,StreamThreads,Black,L,799,549,12
 | quantity |
 +--------------------+
 
-
+```
 ---
 
 ## 🛠 Tech Stack
@@ -100,28 +101,34 @@ TSHIRT-BLK-002,Classic Cotton T-Shirt,StreamThreads,Black,L,799,549,12
 # ⚙️ Setup Instructions (Ubuntu)
 
 ## 1. Clone the Repository
+```
+git clone https://github.com/Abhaytomar2004/streamoid-backend.git
 
-git clone <your_repo_url>
 cd streamoid-backend
-## 2. Install PostgreSQL
 
+```
+## 2. Install PostgreSQL
+```
 sudo apt install postgresql postgresql-contrib -y
+```
 
 
 ## 3. Create Database
-
+```
 sudo -u postgres psql -c "CREATE DATABASE streamoid_products;"
-
+```
 
 ## 4. Set Postgres Password
-
+```
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'your_password';"
+```
 
 ---
 
 # 🧾 application.properties
 
 _File: src/main/resources/application.properties_
+```
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/streamoid_products
 spring.datasource.username=postgres
@@ -132,26 +139,26 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 server.port=8000
-
+```
 
 ---
 
 # ▶️ Build and Run
 
 ## Build
-
+```
 mvn clean install
-
+```
 
 ## Run
-
+```
 mvn spring-boot:run
-
+```
 
 Server starts at:
-
+```
 http://localhost:8000
-
+```
 
 
 ---
@@ -162,8 +169,11 @@ http://localhost:8000
 **POST /upload**
 
 ### Example curl
+```
 curl -X POST -F "file=@products.csv" http://localhost:8000/upload
+```
 ### Example Response
+```
 {
 "stored": 15,
 "failed": [
@@ -173,6 +183,7 @@ curl -X POST -F "file=@products.csv" http://localhost:8000/upload
 }
 ]
 }
+```
 ---
 
 ## 2. List Products  
@@ -182,15 +193,21 @@ GET /products?page=0&limit=10
 ## 3. Search Products
 
 ### By Brand  
+```
 /products/search?brand=StreamThreads
+```
 ### By Color  
+```
 /products/search?color=Red
+```
 ### By Price Range  
+```
 /products/search?minPrice=500&maxPrice=2000
+``` 
 ---
 
 # 🗂 Project Structure
-
+```
 📦 streamoid-backend
 └── src/main/java/com/streamoid/products
 ├── controller
@@ -203,7 +220,7 @@ GET /products?page=0&limit=10
 │ └── Product.java
 └── dto
 └── UploadResult.java
-
+```
 
 ---
 
